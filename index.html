@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Auction System</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <nav class="bg-blue-600 text-white p-4 shadow">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold">AuctionPortal</h1>
+            <div class="space-x-4 text-sm">
+                <a href="#" class="hover:underline">Home</a>
+                <a href="#" class="hover:underline">Browse Items</a>
+                <a href="#" class="bg-blue-800 px-3 py-1 rounded hover:bg-blue-900">My Account</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto my-8 p-6 bg-white rounded-lg shadow max-w-4xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <div>
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80" 
+                     alt="Item Image" class="w-full h-80 object-cover rounded border">
+                <div class="mt-4">
+                    <h2 class="text-2xl font-bold text-gray-800">Wireless Noise-Cancelling Headphones</h2>
+                    <p class="text-gray-600 mt-2 text-sm leading-relaxed">
+                        Brand new wireless headphones with active noise cancellation, 30 hours of battery life, and original packaging. Includes 1-year manufacturer warranty.
+                    </p>
+                </div>
+            </div>
+
+            <div class="border rounded-lg p-5 bg-gray-50 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-center border-b pb-4">
+                        <div>
+                            <span class="text-xs text-gray-500 font-medium uppercase">Current Bid</span>
+                            <p class="text-3xl font-bold text-green-600">₹<span id="current-bid">15000</span></p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs text-gray-500 font-medium uppercase">Time Left</span>
+                            <p id="timer" class="text-lg font-mono font-bold text-red-600 bg-red-100 px-2 py-1 rounded mt-1">
+                                05:00
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-6">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Place Your Bid (INR)</label>
+                        <div class="flex space-x-2">
+                            <input type="number" id="bid-input" placeholder="Enter amount in ₹" 
+                                   class="w-full px-3 py-2 border rounded focus:outline-none focus:border-blue-500 text-sm">
+                            <button onclick="submitBid()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded text-sm transition">
+                                Bid Now
+                            </button>
+                        </div>
+                        <p id="error-message" class="text-red-500 text-xs mt-2 hidden">Your bid must be higher than the current bid.</p>
+                    </div>
+                </div>
+
+                <div class="mt-6 border-t pt-4">
+                    <h3 class="text-sm font-semibold text-gray-700 mb-2">Recent Activity</h3>
+                    <ul id="bid-history" class="space-y-2 text-xs text-gray-600 max-h-28 overflow-y-auto">
+                        <li class="flex justify-between bg-white p-2 rounded border"><span>Amit_Sharma</span> <strong>₹15,000</strong></li>
+                        <li class="flex justify-between bg-white p-2 rounded border"><span>Bidder_X</span> <strong>₹14,500</strong></li>
+                        <li class="flex justify-between bg-white p-2 rounded border"><span>Rahul_K</span> <strong>₹14,000</strong></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Timer Logic
+        let totalSeconds = 300; 
+        const timerText = document.getElementById('timer');
+
+        const interval = setInterval(function() {
+            let mins = Math.floor(totalSeconds / 60);
+            let secs = totalSeconds % 60;
+
+            if (mins < 10) mins = '0' + mins;
+            if (secs < 10) secs = '0' + secs;
+
+            timerText.textContent = mins + ':' + secs;
+
+            if (totalSeconds <= 0) {
+                clearInterval(interval);
+                timerText.textContent = "CLOSED";
+                document.getElementById('bid-input').disabled = true;
+            }
+            totalSeconds--;
+        }, 1000);
+
+        // Bidding Logic
+        function submitBid() {
+            const bidInput = document.getElementById('bid-input');
+            const currentBidText = document.getElementById('current-bid');
+            const errorText = document.getElementById('error-message');
+            const historyList = document.getElementById('bid-history');
+
+            const userBid = parseInt(bidInput.value);
+            const currentBid = parseInt(currentBidText.textContent);
+
+            if (userBid > currentBid) {
+                errorText.classList.add('hidden');
+                currentBidText.textContent = userBid;
+                bidInput.value = '';
+
+                // Create new log row with Rupee symbol
+                const li = document.createElement('li');
+                li.className = "flex justify-between bg-blue-50 p-2 rounded border border-blue-200";
+                li.innerHTML = "<span>You (Just now)</span> <strong>₹" + userBid.toLocaleString('en-IN') + "</strong>";
+                historyList.insertBefore(li, historyList.firstChild);
+            } else {
+                errorText.classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>

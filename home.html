@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Auction - Home</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <nav class="bg-blue-600 text-white p-4 shadow">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold">AuctionPortal</h1>
+            <div class="space-x-4 text-sm">
+                <a href="home.html" class="font-semibold underline">Home</a>
+                <a href="#" class="hover:underline">Browse Items</a>
+                <a href="#" class="bg-blue-800 px-3 py-1 rounded hover:bg-blue-900">My Account</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-gradient-to-r from-blue-700 to-indigo-800 text-white py-12 px-4 text-center">
+        <h2 class="text-3xl font-bold md:text-4xl">Find & Bid on Premium Products</h2>
+        <p class="text-blue-100 mt-2 text-sm md:text-base">Live online auction system. Place your bid and win exclusive items.</p>
+    </header>
+
+    <main class="container mx-auto my-10 px-4">
+        <h3 class="text-xl font-bold text-gray-800 mb-6 border-b pb-2">Active Live Auctions</h3>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+            
+            <div class="bg-white rounded-lg shadow border overflow-hidden flex flex-col justify-between">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80" alt="Watch" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h4 class="font-bold text-lg text-gray-800">Premium Luxury Smart Watch</h4>
+                    <p class="text-gray-500 text-xs mt-1">Condition: Brand New | Warranty: 1 Year</p>
+                    <div class="flex justify-between items-center mt-4 bg-gray-50 p-2 rounded">
+                        <div>
+                            <span class="text-gray-400 text-xs block">Current Bid</span>
+                            <span class="text-green-600 font-bold text-base">₹15,000</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-gray-400 text-xs block">Time Left</span>
+                            <span class="text-red-500 font-mono text-xs font-semibold bg-red-50 px-2 py-0.5 rounded">03:58 mins</span>
+                        </div>
+                    </div>
+                    <a href="index.html" class="block text-center bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-2 rounded mt-4 transition">
+                        View Auction / Bid
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow border overflow-hidden flex flex-col justify-between">
+                <img src="https://images.unsplash.com/photo-1496181130204-755241524eab?auto=format&fit=crop&w=600&q=80" alt="Laptop" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h4 class="font-bold text-lg text-gray-800">Core i5 Sleek Laptop</h4>
+                    <p class="text-gray-500 text-xs mt-1">Condition: Used (Mint) | 8GB RAM / 512GB SSD</p>
+                    <div class="flex justify-between items-center mt-4 bg-gray-50 p-2 rounded">
+                        <div>
+                            <span class="text-gray-400 text-xs block">Current Bid</span>
+                            <span class="text-green-600 font-bold text-base">₹32,500</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-gray-400 text-xs block">Time Left</span>
+                            <span class="text-red-500 font-mono text-xs font-semibold bg-red-50 px-2 py-0.5 rounded">12h 40m</span>
+                        </div>
+                    </div>
+                    <a href="#" class="block text-center bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-2 rounded mt-4 transition opacity-50 cursor-not-allowed">
+                        View Auction / Bid
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow border overflow-hidden flex flex-col justify-between">
+                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80" alt="Camera" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h4 class="font-bold text-lg text-gray-800">DSLR Camera 24.2 MP</h4>
+                    <p class="text-gray-500 text-xs mt-1">Condition: Like New | Includes 18-55mm Lens</p>
+                    <div class="flex justify-between items-center mt-4 bg-gray-50 p-2 rounded">
+                        <div>
+                            <span class="text-gray-400 text-xs block">Current Bid</span>
+                            <span class="text-green-600 font-bold text-base">₹41,000</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-gray-400 text-xs block">Time Left</span>
+                            <span class="text-red-500 font-mono text-xs font-semibold bg-red-50 px-2 py-0.5 rounded">01d 04h</span>
+                        </div>
+                    </div>
+                    <a href="#" class="block text-center bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-2 rounded mt-4 transition opacity-50 cursor-not-allowed">
+                        View Auction / Bid
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-gray-800 text-gray-400 text-center py-4 text-xs mt-20">
+        &copy; 2026 AuctionPortal Frontend Design. All Rights Reserved.
+    </footer>
+
+</body>
+</html>
